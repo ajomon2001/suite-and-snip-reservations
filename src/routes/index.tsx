@@ -6,7 +6,7 @@ import { servicesQuery, pageMeta } from '@/lib/salon-queries';
 import { formatPrice } from '@/lib/salon';
 import { Reservation } from '@/components/reservation';
 import { SalonHeader, SalonFooter } from '@/components/salon-layout';
-export const Route = createFileRoute('/')({ loader: ({ context }) => context.queryClient.ensureQueryData(servicesQuery), head: () => pageMeta('BookIt Hair Studio — Your Next Great Hair Day', 'Thoughtful cuts, beautiful color, and personalized hair care. Explore BookIt Hair Studio and reserve your next salon appointment.'), component: Home, errorComponent: ({ error }) => <div className="page-error"><h1>We couldn’t load the studio.</h1><p>{error.message}</p><button onClick={() => window.location.reload()}>Try again</button></div>, notFoundComponent: () => <p>Studio not found.</p> });
+export const Route = createFileRoute('/')({ loader: ({ context }) => context.queryClient.ensureQueryData(servicesQuery), head: () => pageMeta('BookIt Hair Studio — Your Next Great Hair Day', 'Thoughtful cuts, beautiful color, and personalized hair care. Explore BookIt Hair Studio and reserve your next salon appointment.'), component: Home, errorComponent: ({ error }) => <div className="page-error"><h1>We couldn’t load the studio.</h1><p>{error instanceof Error ? error.message : "Please try again."}</p><button onClick={() => window.location.reload()}>Try again</button></div>, notFoundComponent: () => <p>Studio not found.</p> });
 function Home() {
   const { data: services } = useSuspenseQuery(servicesQuery); const [open, setOpen] = useState(false); const [selected, setSelected] = useState<number | null>(null);
   const book = (id: number | null = null) => { setSelected(id); setOpen(true); };

@@ -1,6 +1,7 @@
 # Salon reservation upgrade
-- [ ] Recreate the uploaded customer bookings and owner service controls in Lovable Cloud.
-- [ ] Design the professional salon experience after the visual-direction answer.
-- [ ] Verify reservation creation, cancellation, privacy, and the mobile layout.
-- [ ] Import existing records and user identities — waiting for exports from the original SQLite site.
-- [ ] Connect the existing owner account — waiting for the owner's account details.
+- [x] Recreate customer reservations, cancellation, and protected owner service controls in Lovable Cloud.
+- [x] Verify a reservation survives reload, cancellation works, owner controls work, and owner notification sends.
+- [ ] Professional visual styling, salon photography, and mobile visual checks — waiting for the visual-direction answer.
+- [ ] Confirm the customer-facing salon name — waiting for the name answer (BookIt used for now).
+- [ ] Import existing bookings and user identities — waiting for original SQLite services, bookings, and user exports.
+- [ ] Link the real salon owner — waiting for a confirmed salon-owner account.

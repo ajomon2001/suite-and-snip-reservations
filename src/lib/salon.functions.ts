@@ -1,11 +1,11 @@
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
-import { supabase } from '@/integrations/supabase/client';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { bookingInput, serviceInput, validateFuture } from './salon';
 
 export const getServices = createServerFn({ method: 'GET' }).handler(async () => {
-  const { data, error } = await supabase.from('services').select('*').eq('active', true).order('id');
+  const { createPublicClient } = await import('./salon.server');
+  const { data, error } = await createPublicClient().from('services').select('*').eq('active', true).order('id');
   if (error) throw new Error('The service menu could not be loaded. Please try again.');
   return data;
 });

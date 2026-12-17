@@ -6,14 +6,14 @@
       "source": "React client and Express API",
       "outcome": "Recreate in TanStack Start",
       "status": "in_progress",
-      "next_action": "Adapt salon pages and original reservation capabilities"
+      "next_action": "Functional pages are active. Visual styling and salon photography are held for the user\u2019s unanswered style question"
     },
     {
       "capability": "schema",
       "source": "SQLite services, bookings, users",
       "outcome": "migrate",
-      "status": "in_progress",
-      "next_action": "Create Cloud tables and protected roles"
+      "status": "verified",
+      "next_action": "Cloud tables and managed types are active; existing rows still need exports"
     },
     {
       "capability": "records",
@@ -33,15 +33,15 @@
       "capability": "authorization",
       "source": "Customer own bookings; owner service controls",
       "outcome": "preserve",
-      "status": "in_progress",
-      "next_action": "Use protected user_roles and row-level policies"
+      "status": "verified",
+      "next_action": "Customer and temporary owner browser checks passed; assign real owner after account is supplied"
     },
     {
       "capability": "uploaded file bytes",
       "source": "One hero PNG in source",
       "outcome": "replace",
-      "status": "in_progress",
-      "next_action": "Create appropriate professional salon imagery"
+      "status": "pending",
+      "next_action": "Generate appropriate salon photography after visual-direction answer; no source placeholder retained"
     },
     {
       "capability": "external providers",
@@ -90,7 +90,7 @@
       "source": "Not yet exercised",
       "outcome": "verify",
       "status": "in_progress",
-      "next_action": "Check browser, reservation writes, access control and tests"
+      "next_action": "Reservation, reload, cancellation, category filter, owner service create/delete, and notification send verified. Visual and mobile checks await style choice; original identity import awaits exports"
     }
   ]
 }
