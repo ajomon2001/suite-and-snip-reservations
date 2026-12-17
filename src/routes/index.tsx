@@ -1,23 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { useState } from 'react';
+import { ArrowRight, ArrowUpRight, Check, Clock3, Scissors, Sparkles, Heart, CalendarDays } from 'lucide-react';
+import { servicesQuery, pageMeta } from '@/lib/salon-queries';
+import { formatPrice } from '@/lib/salon';
+import { Reservation } from '@/components/reservation';
+import { SalonHeader, SalonFooter } from '@/components/salon-layout';
+export const Route = createFileRoute('/')({ loader: ({ context }) => context.queryClient.ensureQueryData(servicesQuery), head: () => pageMeta('BookIt Hair Studio — Your Next Great Hair Day', 'Thoughtful cuts, beautiful color, and personalized hair care. Explore BookIt Hair Studio and reserve your next salon appointment.'), component: Home, errorComponent: ({ error }) => <div className="page-error"><h1>We couldn’t load the studio.</h1><p>{error.message}</p><button onClick={() => window.location.reload()}>Try again</button></div>, notFoundComponent: () => <p>Studio not found.</p> });
+function Home() {
+  const { data: services } = useSuspenseQuery(servicesQuery); const [open, setOpen] = useState(false); const [selected, setSelected] = useState<number | null>(null);
+  const book = (id: number | null = null) => { setSelected(id); setOpen(true); };
+  return <><SalonHeader onBook={() => book()}/><main><section className="salon-hero"><div className="hero-copy"><span className="eyebrow"><span/> A LITTLE TIME, JUST FOR YOU</span><h1>Good hair.<br/>Great <em>feeling.</em></h1><p>More than a fresh cut. A moment to unwind,<br className="desktop-break"/> a style that’s yours, and confidence that stays.</p><div className="hero-actions"><button className="button primary-button" onClick={() => book()}>Find your next hair day<ArrowUpRight size={18}/></button><Link to="/services" className="text-link">Explore our services<ArrowRight size={17}/></Link></div><div className="hero-assurance"><Check size={15}/><span>Easy online booking</span><span className="assurance-dot">·</span><span>Personalized care</span></div></div><div className="hero-visual" aria-label="Salon photography will follow your visual choice"><div className="hero-image-placeholder"/><div className="photo-caption"><Scissors size={20}/><div><strong>Your style. Our craft.</strong><span>THOUGHTFUL HAIR, BEAUTIFULLY DONE.</span></div></div><span className="vertical-caption">THE ART OF FEELING LIKE YOU</span></div></section><div className="values-strip"><span><Scissors size={18}/>Expert hands</span><i/><span><Sparkles size={18}/>Thoughtful products</span><i/><span><Heart size={18}/>A moment for you</span><i/><span><CalendarDays size={18}/>Book in a few clicks</span></div><section className="services-section"><div className="section-heading"><div><span className="eyebrow">THE SERVICE MENU</span><h2>A little refresh.<br/>A whole new <em>you.</em></h2></div><div><p>From your everyday signature to something new,<br/>find the service that feels right for you.</p><Link to="/services" className="text-link">View all services<ArrowUpRight size={16}/></Link></div></div><div className="service-grid">{services.filter((s) => s.image_key !== 'beard').slice(0,3).map((service, index) => <article className="editorial-service" key={service.id}><button aria-label={`Book ${service.name}`} className="service-image" onClick={() => book(service.id)}><div className={`service-image-placeholder service-image-${service.image_key}`}/><span className="image-index">0{index+1}</span><span className="service-image-arrow"><ArrowUpRight size={22}/></span></button><div className="service-heading"><h3>{service.name}</h3><span>{formatPrice(service.price)}</span></div><p>{service.description}</p><div className="service-bottom"><span><Clock3 size={13}/>{service.duration_minutes} min</span><button onClick={() => book(service.id)}>Book service<ArrowUpRight size={14}/></button></div></article>)}</div><p className="sample-note">Preview service menu · Final services and prices to be confirmed by the salon.</p></section><section className="studio-teaser"><div className="studio-placeholder"/><div><span className="eyebrow">WELCOME TO YOUR HAPPY PLACE</span><h2>Good company.<br/>Even better <em>hair.</em></h2><p>We believe the best salon experience feels as good as it looks. A welcoming space, thoughtful attention, and hair that feels unmistakably like you.</p><Link to="/about" className="text-link">Get to know the studio<ArrowUpRight size={17}/></Link></div></section><section className="booking-banner"><span className="eyebrow">YOUR NEXT GREAT HAIR DAY STARTS HERE</span><h2>Let’s make time for <em>you.</em></h2><button className="button primary-button" onClick={() => book()}>Book an appointment<ArrowUpRight size={18}/></button></section></main><SalonFooter/><Reservation open={open} onOpenChange={setOpen} services={services} initialId={selected}/></>;
 }

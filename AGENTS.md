@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Keep the imported salon experience on TanStack Start with Cloud-backed services and bookings; managed auth and protected role rows replace the source SQLite and JWT system.
+- Customer and owner booking writes go through authenticated server functions and RLS; database triggers and exclusion constraints enforce future times and prevent concurrent overlapping reservations.
