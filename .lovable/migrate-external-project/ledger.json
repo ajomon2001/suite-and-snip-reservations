@@ -5,8 +5,8 @@
       "capability": "code",
       "source": "React client and Express API",
       "outcome": "Recreate in TanStack Start",
-      "status": "in_progress",
-      "next_action": "Functional pages are active. Visual styling and salon photography are held for the user\u2019s unanswered style question"
+      "status": "verified",
+      "next_action": "BookIt warm editorial salon pages and booking screens are active; desktop and mobile visual checks passed"
     },
     {
       "capability": "schema",
@@ -40,8 +40,8 @@
       "capability": "uploaded file bytes",
       "source": "One hero PNG in source",
       "outcome": "replace",
-      "status": "pending",
-      "next_action": "Generate appropriate salon photography after visual-direction answer; no source placeholder retained"
+      "status": "verified",
+      "next_action": "Five generated salon photographs stored as asset pointers; all images loaded in the browser"
     },
     {
       "capability": "external providers",
@@ -55,7 +55,7 @@
       "source": "Express auth, service and booking API",
       "outcome": "replace",
       "status": "in_progress",
-      "next_action": "Preserve behavior through Cloud auth and server functions; external callers unknown"
+      "next_action": "App-internal reservation behavior is preserved through authenticated server functions. Existing external API callers, if any, must be supplied before cutover"
     },
     {
       "capability": "callbacks and webhooks",
@@ -90,7 +90,7 @@
       "source": "Not yet exercised",
       "outcome": "verify",
       "status": "in_progress",
-      "next_action": "Reservation, reload, cancellation, category filter, owner service create/delete, and notification send verified. Visual and mobile checks await style choice; original identity import awaits exports"
+      "next_action": "Desktop and mobile visuals, loaded photographs, service navigation and filtering, and sign-in dialog checked. Original identity migration still awaits exports"
     }
   ]
 }
